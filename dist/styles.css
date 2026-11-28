@@ -508,7 +508,6 @@ select:focus,
 }
 
 .inline-result[hidden],
-.inline-demo-notice[hidden],
 .post-actions[hidden] {
   display: none !important;
 }
@@ -553,20 +552,6 @@ select:focus,
   border: 0;
   font-size: 1.35rem;
   line-height: 1;
-}
-
-.inline-result-watermark {
-  position: absolute;
-  z-index: 0;
-  inset: 50% auto auto 50%;
-  color: rgba(128, 0, 0, .05);
-  font-size: clamp(2.6rem, 7vw, 7rem);
-  font-weight: 900;
-  letter-spacing: .08em;
-  line-height: 1;
-  white-space: nowrap;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  pointer-events: none;
 }
 
 .inline-candidate-info,
@@ -630,17 +615,6 @@ select:focus,
   background: #e9e9e9;
   border-radius: 2px;
   font-weight: 500;
-  text-align: center;
-}
-
-.inline-demo-notice {
-  margin: 16px 0 0;
-  padding: 9px 12px;
-  color: #fff;
-  background: #800000;
-  border-radius: 3px;
-  font-size: .88rem;
-  font-weight: 700;
   text-align: center;
 }
 
@@ -955,7 +929,6 @@ select:focus,
   }
   .inline-subject-info li span { justify-content: center; font-size: 1rem; text-align: center; }
   .inline-subject-info li strong { min-width: 26px; padding: 3px 6px; font-size: 1rem; }
-  .inline-result-watermark { position: fixed; z-index: 3; top: 55%; font-size: 3rem; }
 }
 
 @media (max-width: 480px) {

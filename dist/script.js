@@ -17,7 +17,6 @@ const captchaError = document.querySelector('#captcha-error');
 const captchaVerify = document.querySelector('#captcha-verify');
 const captchaCancel = document.querySelector('#captcha-cancel');
 const inlineResult = document.querySelector('#inline-result');
-const inlineDemoNotice = document.querySelector('#inline-demo-notice');
 const inlineResultClose = document.querySelector('#inline-result-close');
 const inlinePrint = document.querySelector('#inline-print');
 const inlineOtherResults = document.querySelector('#inline-other-results');
@@ -103,7 +102,6 @@ function resetCaptcha() {
 
 function hideInlineResult() {
   inlineResult.hidden = true;
-  inlineDemoNotice.hidden = true;
   postActions.hidden = true;
 }
 
@@ -118,7 +116,6 @@ function showInlineResult(exam, year) {
   document.querySelector('#inline-info-exam').textContent = displayExam;
   document.querySelector('#inline-info-year').textContent = year;
   inlineResult.hidden = false;
-  inlineDemoNotice.hidden = false;
   postActions.hidden = false;
   if (window.matchMedia('(max-width: 820px)').matches) {
     window.setTimeout(() => inlineResult.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);

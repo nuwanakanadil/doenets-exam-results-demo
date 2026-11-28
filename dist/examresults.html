@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Unofficial front-end study of the Sri Lanka Department of Examinations results page.">
-  <title>Department of Examinations - Sri Lanka | UI Demo</title>
+  <title>Department of Examinations - Sri Lanka</title>
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,15 +133,14 @@
           <h2 id="inline-result-heading"><span id="inline-result-exam">G.C.E. (A/L) EXAMINATION</span> <span class="inline-year-badge" id="inline-result-year">2026</span></h2>
           <button class="inline-result-close" id="inline-result-close" type="button" aria-label="Close result">×</button>
         </div>
-        <div class="inline-result-watermark" aria-hidden="true">SIMULATED RESULT</div>
 
         <section class="inline-candidate-info" aria-label="Candidate information">
           <dl>
             <div><dt>Examination</dt><dd id="inline-info-exam">G.C.E. (A/L) EXAMINATION</dd></div>
             <div><dt>Year</dt><dd id="inline-info-year">2026</dd></div>
             <div><dt>Name</dt><dd>Wicrama Arachchige Don Pawan Manula WicramaArachchi</dd></div>
-            <div><dt>Index Number</dt><dd aria-label="Masked index number">&bull;&bull;&bull;&bull;&bull;&bull;&bull;</dd></div>
-            <div><dt>NIC Number</dt><dd aria-label="Masked NIC number">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</dd></div>
+            <div><dt>Index Number</dt><dd id="inline-info-index">2206870</dd></div>
+            <div><dt>NIC Number</dt><dd id="inline-info-nic">200607504433</dd></div>
             <div><dt>District Rank</dt><dd>1284</dd></div>
             <div><dt>Island Rank</dt><dd>9652</dd></div>
             <div><dt>Z-Score</dt><dd>0.5421</dd></div>
@@ -159,8 +158,6 @@
           </ul>
         </section>
       </section>
-
-      <p class="inline-demo-notice" id="inline-demo-notice" hidden>SIMULATED RESULT — NOT OFFICIAL. Fictional data for UI demonstration only.</p>
     </section>
 
     <div class="post-actions" id="post-actions" aria-label="Result actions" hidden>

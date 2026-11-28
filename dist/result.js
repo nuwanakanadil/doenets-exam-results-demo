@@ -48,7 +48,7 @@ document.querySelector('#result-exam').textContent = examName;
 document.querySelector('#result-year').textContent = year;
 document.querySelector('#info-exam').textContent = examName;
 document.querySelector('#info-year').textContent = year;
-document.querySelector('#info-index').textContent = exam === 'ol' ? '••••••••' : '•••••••';
+document.querySelector('#info-index').textContent = '2206870';
 
 if (exam !== 'al') {
   document.querySelectorAll('.al-only').forEach((row) => row.remove());
