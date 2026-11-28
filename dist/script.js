@@ -16,6 +16,12 @@ const captchaAnswerInput = document.querySelector('#captcha-answer');
 const captchaError = document.querySelector('#captcha-error');
 const captchaVerify = document.querySelector('#captcha-verify');
 const captchaCancel = document.querySelector('#captcha-cancel');
+const inlineResult = document.querySelector('#inline-result');
+const inlineDemoNotice = document.querySelector('#inline-demo-notice');
+const inlineResultClose = document.querySelector('#inline-result-close');
+const inlinePrint = document.querySelector('#inline-print');
+const inlineOtherResults = document.querySelector('#inline-other-results');
+const postActions = document.querySelector('#post-actions');
 
 let captchaExpectedAnswer = 0;
 let captchaVerified = false;
@@ -95,6 +101,30 @@ function resetCaptcha() {
   captchaError.textContent = '';
 }
 
+function hideInlineResult() {
+  inlineResult.hidden = true;
+  inlineDemoNotice.hidden = true;
+  postActions.hidden = true;
+}
+
+function showInlineResult(exam, year) {
+  const selectedExamLabel = examSelect.options[examSelect.selectedIndex].textContent.trim();
+  const displayExam = exam === 'al'
+    ? selectedExamLabel
+    : selectedExamLabel.replace(/ Examination$/i, ' EXAMINATION');
+
+  document.querySelector('#inline-result-exam').textContent = displayExam;
+  document.querySelector('#inline-result-year').textContent = year;
+  document.querySelector('#inline-info-exam').textContent = displayExam;
+  document.querySelector('#inline-info-year').textContent = year;
+  inlineResult.hidden = false;
+  inlineDemoNotice.hidden = false;
+  postActions.hidden = false;
+  if (window.matchMedia('(max-width: 820px)').matches) {
+    window.setTimeout(() => inlineResult.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+  }
+}
+
 examSelect.addEventListener('change', updateSearchInput);
 yearSelect.addEventListener('change', updateSearchInput);
 searchType.addEventListener('change', updateSearchInput);
@@ -106,6 +136,14 @@ captchaVerify.addEventListener('click', verifyCaptchaAnswer);
 captchaCancel.addEventListener('click', closeCaptchaChallenge);
 returnToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+inlineResultClose.addEventListener('click', hideInlineResult);
+inlinePrint.addEventListener('click', () => window.print());
+inlineOtherResults.addEventListener('click', () => {
+  form.reset();
+  hideInlineResult();
+  document.querySelector('#results-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 captchaAnswerInput.addEventListener('keydown', (event) => {
@@ -131,6 +169,7 @@ form.addEventListener('reset', () => {
     message.textContent = '';
     updateSearchInput();
     resetCaptcha();
+    hideInlineResult();
   }, 0);
 });
 
@@ -145,12 +184,9 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  sessionStorage.setItem('demoResultContext', JSON.stringify({
-    exam,
-    year,
-    searchType: searchType.value
-  }));
-  window.location.href = 'result.html';
+  message.textContent = '';
+  showInlineResult(exam, year);
 });
 
 measureNavigation();
+hideInlineResult();

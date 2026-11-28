@@ -127,11 +127,45 @@
         </div>
         <p class="form-message" id="form-message" aria-live="polite"></p>
       </form>
+
+      <section class="inline-result" id="inline-result" aria-labelledby="inline-result-heading" hidden>
+        <div class="inline-result-heading-row">
+          <h2 id="inline-result-heading"><span id="inline-result-exam">G.C.E. (A/L) EXAMINATION</span> <span class="inline-year-badge" id="inline-result-year">2026</span></h2>
+          <button class="inline-result-close" id="inline-result-close" type="button" aria-label="Close result">×</button>
+        </div>
+        <div class="inline-result-watermark" aria-hidden="true">SIMULATED RESULT</div>
+
+        <section class="inline-candidate-info" aria-label="Candidate information">
+          <dl>
+            <div><dt>Examination</dt><dd id="inline-info-exam">G.C.E. (A/L) EXAMINATION</dd></div>
+            <div><dt>Year</dt><dd id="inline-info-year">2026</dd></div>
+            <div><dt>Name</dt><dd>Wicrama Arachchige Don Pawan Manula WicramaArachchi</dd></div>
+            <div><dt>Index Number</dt><dd aria-label="Masked index number">&bull;&bull;&bull;&bull;&bull;&bull;&bull;</dd></div>
+            <div><dt>NIC Number</dt><dd aria-label="Masked NIC number">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</dd></div>
+            <div><dt>District Rank</dt><dd>1284</dd></div>
+            <div><dt>Island Rank</dt><dd>9652</dd></div>
+            <div><dt>Z-Score</dt><dd>0.5421</dd></div>
+            <div><dt>Subject Stream</dt><dd>PHYSICAL SCIENCE</dd></div>
+          </dl>
+        </section>
+
+        <section class="inline-subject-info" aria-label="Subject results">
+          <ul>
+            <li><span><i aria-hidden="true">›</i> COMBINED MATHEMATICS</span><strong>S</strong></li>
+            <li><span><i aria-hidden="true">›</i> PHYSICS</span><strong>B</strong></li>
+            <li><span><i aria-hidden="true">›</i> CHEMISTRY</span><strong>C</strong></li>
+            <li><span><i aria-hidden="true">›</i> COMMON GENERAL TEST</span><strong>044</strong></li>
+            <li><span><i aria-hidden="true">›</i> GENERAL ENGLISH</span><strong>B</strong></li>
+          </ul>
+        </section>
+      </section>
+
+      <p class="inline-demo-notice" id="inline-demo-notice" hidden>SIMULATED RESULT — NOT OFFICIAL. Fictional data for UI demonstration only.</p>
     </section>
 
-    <div class="post-actions" aria-label="Result actions">
-      <button type="button">Print</button>
-      <button type="button">Other Examination Results</button>
+    <div class="post-actions" id="post-actions" aria-label="Result actions" hidden>
+      <button id="inline-print" type="button">Print</button>
+      <button id="inline-other-results" type="button">Other Examination Results</button>
     </div>
   </main>
 
