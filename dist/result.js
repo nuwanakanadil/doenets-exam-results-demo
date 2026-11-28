@@ -7,11 +7,11 @@ const printButton = document.querySelector('#print-result');
 
 const subjectSets = {
   al: [
-    ['CAT PHYSICS', 'A'],
-    ['CAT CHEMISTRY', 'A'],
-    ['CAT BIOLOGY', 'A'],
-    ['COMMON CAT TEST', '075'],
-    ['GENERAL MEOW', 'A']
+    ['COMBINED MATHEMATICS', 'S'],
+    ['PHYSICS', 'B'],
+    ['CHEMISTRY', 'C'],
+    ['COMMON GENERAL TEST', '044'],
+    ['GENERAL ENGLISH', 'B']
   ],
   ol: [
     ['BUDDHISM', 'A'],
@@ -41,14 +41,14 @@ try {
 }
 
 const exam = subjectSets[context.exam] ? context.exam : 'al';
-const year = /^20\d{2}$/.test(context.year || '') ? context.year : '2025';
+const year = /^20\d{2}$/.test(context.year || '') ? context.year : '2026';
 const examName = examNames[exam];
 
 document.querySelector('#result-exam').textContent = examName;
 document.querySelector('#result-year').textContent = year;
 document.querySelector('#info-exam').textContent = examName;
 document.querySelector('#info-year').textContent = year;
-document.querySelector('#info-index').textContent = exam === 'ol' ? '00000000' : '0000000';
+document.querySelector('#info-index').textContent = exam === 'ol' ? '••••••••' : '•••••••';
 
 if (exam !== 'al') {
   document.querySelectorAll('.al-only').forEach((row) => row.remove());
