@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i,900" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -92,33 +93,14 @@
         </div>
 
         <div class="captcha-wrap">
-          <div class="local-captcha" id="local-captcha">
-            <button class="captcha-checkbox" id="captcha-checkbox" type="button" aria-checked="false" role="checkbox" aria-label="I am human">
-              <span class="captcha-tick" aria-hidden="true">✓</span>
-            </button>
-            <span class="captcha-label">I am human</span>
-            <div class="captcha-brand" aria-hidden="true">
-              <span class="captcha-mark">✓</span>
-              <strong>Captcha</strong>
-              <small>Privacy · Terms</small>
-            </div>
-          </div>
-
-          <div class="captcha-challenge" id="captcha-challenge" role="dialog" aria-modal="true" aria-labelledby="captcha-question" hidden>
-            <div class="captcha-card">
-              <strong>Human verification</strong>
-              <p id="captcha-question"></p>
-              <label>
-                <span class="sr-only">Answer</span>
-                <input id="captcha-answer" type="number" inputmode="numeric" autocomplete="off">
-              </label>
-              <p class="captcha-error" id="captcha-error" aria-live="polite"></p>
-              <div class="captcha-buttons">
-                <button id="captcha-cancel" type="button">Cancel</button>
-                <button id="captcha-verify" type="button">Verify</button>
-              </div>
-            </div>
-          </div>
+          <div
+            class="h-captcha"
+            id="hcaptcha-widget"
+            data-sitekey="273a8206-da0e-4004-9734-9c5a5bb0c7b0"
+            data-callback="onHcaptchaSuccess"
+            data-expired-callback="onHcaptchaExpired"
+            data-error-callback="onHcaptchaError"
+          ></div>
         </div>
 
         <div class="form-actions">

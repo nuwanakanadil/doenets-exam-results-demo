@@ -9,20 +9,12 @@ const examSelect = document.querySelector('#exam');
 const yearSelect = document.querySelector('#year');
 const searchType = document.querySelector('#search-type');
 const queryInput = document.querySelector('#query');
-const captchaCheckbox = document.querySelector('#captcha-checkbox');
-const captchaChallenge = document.querySelector('#captcha-challenge');
-const captchaQuestion = document.querySelector('#captcha-question');
-const captchaAnswerInput = document.querySelector('#captcha-answer');
-const captchaError = document.querySelector('#captcha-error');
-const captchaVerify = document.querySelector('#captcha-verify');
-const captchaCancel = document.querySelector('#captcha-cancel');
 const inlineResult = document.querySelector('#inline-result');
 const inlineResultClose = document.querySelector('#inline-result-close');
 const inlinePrint = document.querySelector('#inline-print');
 const inlineOtherResults = document.querySelector('#inline-other-results');
 const postActions = document.querySelector('#post-actions');
 
-let captchaExpectedAnswer = 0;
 let captchaVerified = false;
 let navStickPoint = 0;
 
@@ -62,42 +54,26 @@ function updateNavigationState() {
   returnToTop.hidden = window.scrollY <= 200;
 }
 
-function openCaptchaChallenge() {
-  if (captchaVerified) return;
-
-  const firstNumber = Math.floor(Math.random() * 8) + 2;
-  const secondNumber = Math.floor(Math.random() * 8) + 1;
-  captchaExpectedAnswer = firstNumber + secondNumber;
-  captchaQuestion.textContent = `What is ${firstNumber} + ${secondNumber}?`;
-  captchaAnswerInput.value = '';
-  captchaError.textContent = '';
-  captchaChallenge.hidden = false;
-  window.setTimeout(() => captchaAnswerInput.focus(), 0);
-}
-
-function closeCaptchaChallenge() {
-  captchaChallenge.hidden = true;
-  captchaCheckbox.focus();
-}
-
-function verifyCaptchaAnswer() {
-  if (Number(captchaAnswerInput.value) !== captchaExpectedAnswer) {
-    captchaError.textContent = 'That answer is incorrect. Please try again.';
-    captchaAnswerInput.select();
-    return;
-  }
-
+window.onHcaptchaSuccess = () => {
   captchaVerified = true;
-  captchaCheckbox.setAttribute('aria-checked', 'true');
-  closeCaptchaChallenge();
-}
+  if (message.textContent === 'Please complete every field and confirm the human check.') {
+    message.textContent = '';
+  }
+};
+
+window.onHcaptchaExpired = () => {
+  captchaVerified = false;
+};
+
+window.onHcaptchaError = () => {
+  captchaVerified = false;
+};
 
 function resetCaptcha() {
   captchaVerified = false;
-  captchaCheckbox.setAttribute('aria-checked', 'false');
-  captchaChallenge.hidden = true;
-  captchaAnswerInput.value = '';
-  captchaError.textContent = '';
+  if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
+    window.hcaptcha.reset();
+  }
 }
 
 function hideInlineResult() {
@@ -128,9 +104,6 @@ searchType.addEventListener('change', updateSearchInput);
 window.addEventListener('scroll', updateNavigationState, { passive: true });
 window.addEventListener('resize', measureNavigation);
 window.addEventListener('load', measureNavigation);
-captchaCheckbox.addEventListener('click', openCaptchaChallenge);
-captchaVerify.addEventListener('click', verifyCaptchaAnswer);
-captchaCancel.addEventListener('click', closeCaptchaChallenge);
 returnToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -141,19 +114,6 @@ inlineOtherResults.addEventListener('click', () => {
   form.reset();
   hideInlineResult();
   document.querySelector('#results-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-captchaAnswerInput.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') {
-    event.preventDefault();
-    verifyCaptchaAnswer();
-  }
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !captchaChallenge.hidden) {
-    closeCaptchaChallenge();
-  }
 });
 
 menuToggle.addEventListener('click', () => {
@@ -176,7 +136,10 @@ form.addEventListener('submit', (event) => {
   const exam = document.querySelector('#exam').value;
   const year = document.querySelector('#year').value;
   const query = document.querySelector('#query').value.trim();
-  if (!exam || !year || !query || !captchaVerified) {
+  const hasCaptchaToken = captchaVerified || Boolean(
+    window.hcaptcha && typeof window.hcaptcha.getResponse === 'function' && window.hcaptcha.getResponse()
+  );
+  if (!exam || !year || !query || !hasCaptchaToken) {
     message.textContent = 'Please complete every field and confirm the human check.';
     return;
   }
