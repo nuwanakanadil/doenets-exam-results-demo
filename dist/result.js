@@ -10,8 +10,8 @@ const subjectSets = {
     ['COMBINED MATHEMATICS', 'S'],
     ['PHYSICS', 'B'],
     ['CHEMISTRY', 'C'],
-    ['COMMON GENERAL TEST', '044'],
-    ['GENERAL ENGLISH', 'B']
+    ['COMMON GENERAL TEST', 'Absent'],
+    ['GENERAL ENGLISH', 'Absent']
   ],
   ol: [
     ['BUDDHISM', 'A'],

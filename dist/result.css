@@ -115,7 +115,7 @@
 .subject-information li {
   min-height: 38px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 55px;
+  grid-template-columns: minmax(0, 1fr) minmax(55px, auto);
   align-items: center;
 }
 
@@ -366,7 +366,7 @@
     min-height: 32px;
     margin-bottom: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(48px, auto);
     flex-direction: row;
     gap: 8px;
   }
