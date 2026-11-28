@@ -825,3 +825,104 @@ select:focus,
   .footer-links { padding-left: 0; }
   .developer-credit, .powered-credit { flex-wrap: wrap; }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .site-header,
+  .site-footer,
+  #results-title,
+  .notice-box,
+  .lookup-form,
+  .post-actions,
+  .return-to-top,
+  .inline-result-close {
+    display: none !important;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .results-panel {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .inline-result {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 54px 24px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr);
+    gap: 28px;
+    border: 1px solid #24b8d0;
+    border-radius: 4px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .inline-result-heading-row {
+    top: 12px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .inline-result-heading-row h2 {
+    max-width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .inline-candidate-info dl > div {
+    min-height: 32px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  .inline-candidate-info dt,
+  .inline-candidate-info dd {
+    margin: 0;
+    padding: 5px 0;
+    font-size: .88rem;
+  }
+
+  .inline-subject-info li {
+    min-height: 32px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .inline-subject-info li span {
+    justify-content: flex-start;
+    font-size: .88rem;
+    text-align: left;
+  }
+
+  .inline-subject-info li strong {
+    min-width: 22px;
+    padding: 1px 5px;
+    font-size: .88rem;
+  }
+}

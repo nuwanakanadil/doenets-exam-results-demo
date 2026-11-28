@@ -295,16 +295,25 @@
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
   .site-header,
   .site-footer,
   .result-actions,
-  .return-to-top {
+  .return-to-top,
+  .result-close {
     display: none !important;
   }
 
   body {
     display: block;
+    min-height: 0;
     background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .result-main {
@@ -323,5 +332,54 @@
 
   .result-sheet {
     width: 100%;
+    min-height: 0;
+    padding: 54px 24px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr);
+    gap: 28px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .result-card h1 {
+    max-width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .candidate-information dl > div {
+    min-height: 32px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  .candidate-information dt,
+  .candidate-information dd {
+    margin: 0;
+    padding: 5px 0;
+    font-size: .88rem;
+  }
+
+  .subject-information li {
+    min-height: 32px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .subject-information li span {
+    justify-content: flex-start;
+    font-size: .88rem;
+    text-align: left;
+  }
+
+  .subject-information li strong {
+    min-width: 22px;
+    padding: 1px 5px;
+    font-size: .88rem;
   }
 }
