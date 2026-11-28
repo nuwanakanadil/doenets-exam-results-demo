@@ -8,8 +8,8 @@ const printButton = document.querySelector('#print-result');
 const subjectSets = {
   al: [
     ['COMBINED MATHEMATICS', 'S'],
-    ['PHYSICS', 'B'],
-    ['CHEMISTRY', 'C'],
+    ['PHYSICS', 'C'],
+    ['CHEMISTRY', 'B'],
     ['COMMON GENERAL TEST', 'Absent'],
     ['GENERAL ENGLISH', 'Absent']
   ],
